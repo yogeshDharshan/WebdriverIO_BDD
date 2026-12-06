@@ -14,11 +14,11 @@ When('the user clicks the logout button', async () => {
 });
 
 Then('the secure area should be displayed', async () => {
-    await expect(LoginPage.pageHeading).toHaveText('Secure Area');
+    await expect($('h2')).toHaveText('Secure Area');
 });
 
 Then('the secure area should not be displayed', async () => {
-    await expect(LoginPage.pageHeading).not.toHaveText('Secure Area');
+    await expect($('h2')).not.toHaveText('Secure Area');
 });
 
 Then('an error message {string} should be displayed', async (message) => {
@@ -26,6 +26,6 @@ Then('an error message {string} should be displayed', async (message) => {
 });
 
 Then('the login page should be displayed', async () => {
-    await expect(LoginPage.pageHeading).toHaveText('Login Page');
-    await expect(LoginPage.usernameInput).toBeDisplayed();
+    await expect($('h2')).toHaveText('Login Page');
+    await expect($('#username')).toBeDisplayed();
 });

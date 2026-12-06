@@ -1,12 +1,10 @@
 class CheckboxesPage {
-    get checkboxes() { return $$('#checkboxes input[type="checkbox"]'); }
-
     async open() {
         await browser.url('/checkboxes');
     }
 
     async getCheckbox(index) {
-        return (await this.checkboxes)[index - 1];
+        return (await $$('#checkboxes input[type="checkbox"]'))[index - 1];
     }
 
     async toggle(index) {

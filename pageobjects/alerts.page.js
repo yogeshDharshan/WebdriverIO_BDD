@@ -1,24 +1,19 @@
 class AlertsPage {
-    get jsAlertButton() { return $('button[onclick="jsAlert()"]'); }
-    get jsConfirmButton() { return $('button[onclick="jsConfirm()"]'); }
-    get jsPromptButton() { return $('button[onclick="jsPrompt()"]'); }
-    get result() { return $('#result'); }
-
     async open() {
         await browser.url('/javascript_alerts');
     }
 
     async triggerAlert(type) {
-        const buttons = {
-            alert: this.jsAlertButton,
-            confirm: this.jsConfirmButton,
-            prompt: this.jsPromptButton
+        const selectors = {
+            alert: 'button[onclick="jsAlert()"]',
+            confirm: 'button[onclick="jsConfirm()"]',
+            prompt: 'button[onclick="jsPrompt()"]'
         };
-        await buttons[type].click();
+        await $(selectors[type]).click();
     }
 
     async getResultText() {
-        return this.result.getText();
+        return $('#result').getText();
     }
 }
 

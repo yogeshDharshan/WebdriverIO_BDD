@@ -42,5 +42,5 @@ async function handleDialog(action) {
 }
 
 Then('the result message should be {string}', async (message) => {
-    await expect(AlertsPage.result).toHaveText(message);
+    await expect($('#result')).toHaveText(message);
 });
